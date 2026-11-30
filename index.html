@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Ton Pain — Browser Test</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2d;--panel2:#17243b;--blue:#319cff;--muted:#8d9bb2;--white:#f4f7fc;--green:#43d6a0;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#18365f 0,transparent 50%),var(--bg);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #8ac8ff;outline-offset:3px}
+.wrap{width:min(100%,760px);margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.sub,.muted{color:var(--muted);font-size:12px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#319cff25;color:var(--blue);font-size:23px;font-weight:900}
+.balance{padding:23px;border-radius:24px;background:linear-gradient(125deg,#153e70,#172443 65%,#111b2d);border:1px solid #ffffff12}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#b7c8e2}.amount{font-size:clamp(34px,9vw,44px);font-weight:850;margin:4px 0}.amount small{font-size:15px;color:var(--blue)}.balancefoot{border-top:1px solid #ffffff20;padding-top:13px;margin-top:14px;display:flex;justify-content:space-between;gap:10px}.balancefoot span{display:block;color:#b7c8e2;font-size:11px}.balancefoot strong{display:block;margin-top:3px}
+.panel{background:var(--panel);border:1px solid #ffffff0c;border-radius:20px;padding:18px;margin-top:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{font-size:17px;margin:0}.status{font-size:10px;color:var(--green);font-weight:800}.minearea{text-align:center;padding:18px 0 6px}.minebtn{width:152px;height:152px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#64b8ff,#1972ca 55%,#10427e);box-shadow:0 12px 35px #0877d955,inset 0 3px 9px #ffffff55;font-size:54px;transition:transform .08s}.minebtn:active{transform:scale(.94)}.minehint{margin:12px 0 4px;color:var(--muted);font-size:12px}.meter{height:9px;border-radius:20px;background:#263650;overflow:hidden;margin:9px 0}.meter>i{display:block;height:100%;background:linear-gradient(90deg,#319cff,#43d6a0);width:100%;transition:width .2s}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{background:#0c1423;border-radius:14px;padding:12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:17px;margin-top:3px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d1524ed;backdrop-filter:blur(14px);border-top:1px solid #ffffff12;display:flex;justify-content:center;padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:none;color:var(--muted);padding:8px 16px;font-size:12px;border-radius:12px;min-width:70px}.tabs button.active{background:#319cff20;color:var(--blue)}.tabicon{display:block;font-size:19px}.view{display:none}.view.active{display:block}.server,.upgrade{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;background:#0c1423;border-radius:15px;margin-top:10px}.server small,.upgrade small{display:block;color:var(--muted);font-size:11px}.select,.buy{background:#1c78cb;color:white;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:750}.select.chosen{background:#174b42;color:var(--green)}.buy:disabled{opacity:.4;cursor:not-allowed}.notice{margin-top:15px;padding:11px 13px;border:1px solid #e5b84b44;background:#e5b84b12;color:#d8c18d;border-radius:12px;font-size:11px}.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-20px);opacity:0;transition:.2s;background:#173e35;color:#9af0d0;padding:10px 15px;border-radius:12px;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.reset{margin-top:15px;background:none;color:var(--muted);text-decoration:underline;font-size:12px}
+@media(min-width:600px){.wrap{padding-top:32px}.statsgrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">TON PAIN</div><div class="sub">Browser game · test build 0.1</div></div><div class="avatar">T</div></header>
+<section class="view active" id="home">
+ <div class="balance"><div class="eyebrow">YOUR GAME BALANCE</div><div class="amount"><span id="coins">0</span> <small>TP</small></div><div class="muted">Demo points · not cryptocurrency</div><div class="balancefoot"><div><span>Earned today</span><strong id="today">0 TP</strong></div><div style="text-align:right"><span>Power</span><strong id="power">1 / tap</strong></div></div></div>
+ <div class="panel"><div class="panelhead"><h2>Mining station</h2><span class="status" id="state">● READY</span></div><div class="minearea"><button class="minebtn" id="mine" aria-label="Mine points">⛏️</button><div class="minehint">Tap the pickaxe to earn demo points</div></div><div class="panelhead"><span class="muted">Energy</span><b id="energyText">100 / 100</b></div><div class="meter"><i id="energyBar"></i></div><div class="muted">Energy restores automatically over time.</div></div>
+ <div class="statsgrid"><div class="stat"><span>Total taps</span><b id="taps">0</b></div><div class="stat"><span>Upgrade level</span><b id="level">1</b></div><div class="stat"><span>Server</span><b id="serverMini">Europe 01</b></div><div class="stat"><span>Points / tap</span><b id="perTap">1 TP</b></div></div>
+</section>
+<section class="view" id="servers"><div class="panel"><h2>Choose a server</h2><div class="muted" style="margin-top:5px">Servers are game locations, not real mining servers.</div><div id="serverList"></div></div></section>
+<section class="view" id="upgrades"><div class="panel"><h2>Workshop</h2><div class="muted" style="margin-top:5px">Improve your pickaxe to earn more points per tap.</div><div class="upgrade"><div><b>Stronger pickaxe</b><small>+1 TP per tap · Level <span id="upgradeLevel">1</span></small></div><button class="buy" id="buy">Upgrade · 25 TP</button></div><div class="upgrade"><div><b>Energy tank</b><small>+20 maximum energy</small></div><button class="buy" id="tank">Upgrade · 40 TP</button></div></div></section>
+<section class="view" id="profile"><div class="panel"><h2>Player profile</h2><div class="server" style="margin-top:14px"><div><b>Guest miner</b><small>Browser test account</small></div><span class="status">● LOCAL</span></div><div class="statsgrid"><div class="stat"><span>All-time points</span><b id="alltime">0</b></div><div class="stat"><span>Total taps</span><b id="profileTaps">0</b></div></div><div class="notice">This is an early browser prototype. Progress is saved only in this browser on this device. No wallet, payments, real cryptocurrency mining or real rewards are connected.</div><button class="reset" id="reset">Reset test progress</button></div></section>
+<div class="notice">TEST BUILD: all points and rewards are fictional game data. This game does not mine TON or generate money.</div>
+</div>
+<nav class="tabs"><button class="active" data-tab="home"><span class="tabicon">⌂</span>Home</button><button data-tab="servers"><span class="tabicon">▦</span>Servers</button><button data-tab="upgrades"><span class="tabicon">⚒</span>Workshop</button><button data-tab="profile"><span class="tabicon">●</span>Profile</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const defaults={coins:0,today:0,alltime:0,taps:0,level:1,maxEnergy:100,energy:100,server:"Europe 01",last:Date.now()};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem("tonPainTest")||"{}")}}catch{s={...defaults}}
+const $=id=>document.getElementById(id);
+function save(){s.last=Date.now();localStorage.setItem("tonPainTest",JSON.stringify(s))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1300)}
+function render(){
+ $("coins").textContent=Math.floor(s.coins).toLocaleString();$("today").textContent=Math.floor(s.today)+" TP";$("power").textContent=s.level+" / tap";$("taps").textContent=s.taps;$("level").textContent=s.level;$("perTap").textContent=s.level+" TP";$("serverMini").textContent=s.server;
+ $("energyText").textContent=Math.floor(s.energy)+" / "+s.maxEnergy;$("energyBar").style.width=(s.energy/s.maxEnergy*100)+"%";$("state").textContent=s.energy>=1?"● READY":"● RECHARGING";
+ $("upgradeLevel").textContent=s.level;$("buy").textContent="Upgrade · "+(25*s.level)+" TP";$("buy").disabled=s.coins<25*s.level;
+ $("tank").textContent="Upgrade · "+(40+20*(s.maxEnergy-100)/20)+" TP";$("tank").disabled=s.coins<40+20*(s.maxEnergy-100)/20||s.maxEnergy>=200;
+ $("alltime").textContent=Math.floor(s.alltime).toLocaleString();$("profileTaps").textContent=s.taps;
+ document.querySelectorAll(".server").forEach(()=>{});renderServers();save();
+}
+function renderServers(){const names=[["Europe 01","Balanced · 24 ms"],["Asia 01","Fast · 86 ms"],["America 01","Standard · 112 ms"]];$("serverList").innerHTML=names.map(([n,d])=>'<div class="server"><div><b>'+n+'</b><small>'+d+'</small></div><button class="select '+(s.server===n?'chosen':'')+'" data-server="'+n+'">'+(s.server===n?'Selected ✓':'Select')+'</button></div>').join("");document.querySelectorAll("[data-server]").forEach(b=>b.onclick=()=>{s.server=b.dataset.server;render();toast("Server changed")})}
+$("mine").onclick=()=>{if(s.energy<1){toast("Not enough energy — wait a moment");return}const gain=s.level;s.coins+=gain;s.today+=gain;s.alltime+=gain;s.taps++;s.energy-=1;render();};
+$("buy").onclick=()=>{const cost=25*s.level;if(s.coins>=cost){s.coins-=cost;s.level++;render();toast("Pickaxe upgraded!")}};
+$("tank").onclick=()=>{const cost=40+20*(s.maxEnergy-100)/20;if(s.coins>=cost&&s.maxEnergy<200){s.coins-=cost;s.maxEnergy+=20;s.energy=Math.min(s.maxEnergy,s.energy+20);render();toast("Energy tank upgraded!")}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("reset").onclick=()=>{if(confirm("Reset all local test progress?")){s={...defaults,last:Date.now()};render();toast("Test progress reset")}};
+function tick(){const now=Date.now(),elapsed=Math.max(0,Math.min(3600,(now-s.last)/1000));s.energy=Math.min(s.maxEnergy,s.energy+elapsed/3);s.last=now;render()}
+setInterval(tick,1000);render();
+</script>
+</body>
+</html>
