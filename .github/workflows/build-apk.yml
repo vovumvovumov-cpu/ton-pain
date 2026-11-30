@@ -1,4 +1,4 @@
-name: Ton Pain - Build and Test
+name: Ton Pain - Browser Test
 
 on:
   workflow_dispatch:
@@ -6,41 +6,33 @@ on:
     branches:
       - main
     paths:
-      - '**.kt'
-      - '**.kts'
-      - 'app/src/**'
-      - '.github/workflows/**'
+      - 'index.html'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  test:
-    name: Compile and test Android app
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload browser game
+        uses: actions/upload-pages-artifact@v3
         with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Run unit tests
-        run: gradle --no-daemon testDebugUnitTest
-
-      - name: Compile debug app for testing
-        run: gradle --no-daemon assembleDebug
+          path: .
+      - name: Deploy browser test
+        id: deployment
+        uses: actions/deploy-pages@v4
